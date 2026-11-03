@@ -3,51 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading | Nico</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <!-- KaTeX lines only on pages with math -->
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 </head>
 <body>
-
-<section id="reading">
-  <h2>Must Read for Flow Matching and Diffusion</h2>
+<div class="wrap">
+ 
+<nav>
+        <a class="home" href="index.html"> go back</a>
+</nav>
+ 
+<header class="page-head">
+  <h1>Reading List</h1>
+  <p>Flow matching, diffusion and continuous-time models. Short on purpose: what I’d hand a colleague, not everything that exists.</p>
+</header>
+ 
+ 
+<section id="start">
+  <h2>Basics</h2>
   <div class="content">
-    <p>Papers and books I’d hand to a colleague, each with a note on why.</p>
-
-    <h4>Generative modeling</h4>
+    <p class="intro">Read these first. Good for background and the basics. </p>
     <ul class="reading">
       <li>
-        <a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>
-        <span class="who">Lipman et al., ICLR 2023</span><br>
-        Regress a vector field onto simple conditional paths. Training ends up as boring as supervised learning, which is the point. With straight paths the whole loss fits on one line:
-        $$\mathcal{L}(\theta) = \mathbb{E}_{t,\,x_0,\,x_1}\big\| v_\theta(x_t, t) - (x_1 - x_0) \big\|^2, \quad x_t = (1-t)\,x_0 + t\,x_1$$
+        <a href="http://arxiv.org/abs/2412.06264">Flow Matching Guide and Code</a>
+        <span class="who">Lipman et al., 2024</span>
+        <p class="note"><!-- your note -->I really liked this guide. Still quite heavy on the math, but for me it built the intuition needed for other papers. I used this as a reference.  </p>
       </li>
       <li>
-        <a href="https://arxiv.org/abs/2209.03003">Flow Straight and Fast: Rectified Flow</a>
-        <span class="who">Liu, Gong, Liu, ICLR 2023</span><br>
-        Same idea from another angle, plus reflow to straighten paths for few-step sampling.
+        <a href="http://arxiv.org/abs/2506.02070">An Introduction to Flow Matching and Diffusion Models</a>
+        <span class="who">Holderrieth, Erives, 2025</span>
+        <p class="note">A bit more practical, lecture-like introduction, despite also having a decent math background section. Nice visuals and good coverage. <!-- your note --></p>
       </li>
       <li>
-        <a href="https://arxiv.org/abs/2209.15571">Building Normalizing Flows with Stochastic Interpolants</a>
-        <span class="who">Albergo, Vanden-Eijnden, ICLR 2023</span><br>
-        The general frame the two above fit into.
+        <a href="https://diffusionflow.github.io/">Diffusion Meets Flow Matching</a>
+        <span class="who">Gao et al., 2024</span>
+        <p class="note"><!-- your note --></p>
       </li>
+      <!-- to read, uncomment when done
       <li>
-        <a href="https://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through SDEs</a>
-        <span class="who">Song et al., ICLR 2021</span><br>
-        Diffusion as an SDE, with the probability flow ODE on the side. Read this first if diffusion still feels like magic.
+        <a href="https://arxiv.org/abs/2512.06797">Optimal and Diffusion Transports in Machine Learning</a>
+        <span class="who">Peyré, 2025</span>
+        <p class="note"></p>
       </li>
-      <li>
-        <a href="https://arxiv.org/abs/1806.07366">Neural Ordinary Differential Equations</a>
-        <span class="who">Chen et al., NeurIPS 2018</span><br>
-        Where continuous-time deep learning starts.
-      </li>
+      -->
     </ul>
-
   </div>
 </section>
+<section id="core">
+  <h2>Core</h2>
+  <div class="content">
+    <p class="intro">The papers the field is built on.</p>
+    <ul class="reading">
+      <li>
+        <a href="http://arxiv.org/abs/1503.03585">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a>
+        <span class="who">Sohl-Dickstein et al., 2015</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>
+        <span class="who">Ho et al., 2020</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations</a>
+        <span class="who">Song et al., 2021</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/1806.07366">Neural Ordinary Differential Equations</a>
+        <span class="who">Chen et al., 2018</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>
+        <span class="who">Lipman et al., 2023</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <!-- to read, uncomment when done
+      <li>
+        <a href="https://arxiv.org/abs/2209.03003">Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</a>
+        <span class="who">Liu et al., 2023</span>
+        <p class="note"></p>
+      </li>
+      -->
+      <!-- to read, uncomment when done
+      <li>
+        <a href="https://arxiv.org/abs/2209.15571">Building Normalizing Flows with Stochastic Interpolants</a>
+        <span class="who">Albergo, Vanden-Eijnden, 2023</span>
+        <p class="note"></p>
+      </li>
+      -->
+      <li>
+        <a href="http://arxiv.org/abs/2302.00482">Improving and generalizing flow-based generative models with minibatch optimal transport</a>
+        <span class="who">Tong et al., 2024</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2106.01357">Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling</a>
+        <span class="who">De Bortoli et al., 2021</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a>
+        <span class="who">Ho, Salimans, 2022</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a>
+        <span class="who">Rombach et al., 2022</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2212.09748">Scalable Diffusion Models with Transformers</a>
+        <span class="who">Peebles, Xie, 2023</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section id="more">
+  <h2>Worth knowing</h2>
+  <div class="content">
+    <p class="intro">Perspectives that change how to think about the core, and new ideas that are actually different. Also some novel and interesting papers.</p>
+    <h4>Perspectives and theory</h4>
+    <ul class="reading">
+      <li>
+        <a href="http://arxiv.org/abs/2504.13336">On the minimax optimality of Flow Matching through the connection to kernel density estimation</a>
+        <span class="who">Kunkel, Trabs, 2025</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2602.22486">Flow Matching is Adaptive to Manifold Structures</a>
+        <span class="who">Kumar et al., 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2609.00198">A Lagrangian View of Flow Matching</a>
+        <span class="who">Milanfar, 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2609.06947">Particle Dynamics of Flow Matching and Classifier-Free Guidance from a Stagewise Geometry Perspective</a>
+        <span class="who">Cai et al., 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2412.17762">The Superposition of Diffusion Models Using the Itô Density Estimator</a>
+        <span class="who">Skreta et al., 2024</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <!-- to read, uncomment when done
+      <li>
+        <a href="https://arxiv.org/abs/2506.03719">On the Closed-Form of Flow Matching: Generalization Does Not Arise from Target Stochasticity</a>
+        <span class="who">Bertrand et al., 2025</span>
+        <p class="note"></p>
+      </li>
+      -->
+    </ul>
+    <h4>Different paradigms</h4>
+    <ul class="reading">
+      <li>
+        <a href="http://arxiv.org/abs/2602.04770">Generative Modeling via Drifting</a>
+        <span class="who">Deng et al., 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2601.22158">One-step Latent-free Image Generation with Pixel Mean Flows</a>
+        <span class="who">Lu et al., 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2511.22688">Test-time scaling of diffusions with flow maps</a>
+        <span class="who">Sabour et al., 2025</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2602.05951">Better Source, Better Flow: Learning Condition-Dependent Source Distribution for Flow Matching</a>
+        <span class="who">Kim et al., 2026</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2506.01158">FORT: Forward-Only Regression Training of Normalizing Flows</a>
+        <span class="who">Rehman et al., 2025</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+    </ul>
+    <h4>Bridges and transport</h4>
+    <ul class="reading">
+      <li>
+        <a href="http://arxiv.org/abs/2307.03672">Simulation-free Schrödinger bridges via score and flow matching</a>
+        <span class="who">Tong et al., 2024</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2310.02233">Generalized Schrödinger Bridge Matching</a>
+        <span class="who">Liu et al., 2024</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/1508.05216v3">Unbalanced Optimal Transport: Dynamic and Kantorovich Formulation</a>
+        <span class="who">Chizat et al., 2015</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+    </ul>
+    <h4>Older but instructive</h4>
+    <ul class="reading">
+      <li>
+        <a href="https://arxiv.org/abs/2208.09392">Cold Diffusion: Inverting Arbitrary Image Transforms Without Noise</a>
+        <span class="who">Bansal et al., 2022</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2105.05233">Diffusion Models Beat GANs on Image Synthesis</a>
+        <span class="who">Dhariwal, Nichol, 2021</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section id="time">
+  <h2>Time series</h2>
+  <div class="content">
+    <p class="intro">Continuous-time models for sequences, and where flow matching meets them.</p>
+    <ul class="reading">
+      <li>
+        <a href="http://arxiv.org/abs/1904.01681">Augmented Neural ODEs</a>
+        <span class="who">Dupont et al., 2019</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="https://arxiv.org/abs/2005.08926">Neural Controlled Differential Equations for Irregular Time Series</a>
+        <span class="who">Kidger et al., 2020</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+        <a href="http://arxiv.org/abs/2410.21154">Trajectory Flow Matching with Applications to Clinical Time Series Modeling</a>
+        <span class="who">Zhang et al., 2025</span>
+        <p class="note"><!-- your note --></p>
+      </li>
+      <li>
+
+      <p>Forecasts how a patient’s scans evolve at arbitrary future time points, learned from irregularly sampled imaging histories.</p>
+      <div class="actions">
+        <a href="https://arxiv.org/abs/2512.16577v1">CRONOS: Continuous Time Reconstruction for 4D Medical Longitudinal Series</a>
+        <span class="who">Disch et al., 2025</span>
+        <p class="note">With all the previous papers, you should be able to locate my paper in all of those citations. Hopfully it helps you understand my paper :) </p>
+      </li>
+    </ul>
+  </div>
+</section>
+ 
+<footer>Currently just the papers, a summary will follow. </footer>
+</div>
 </body>
 </html>

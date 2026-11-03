@@ -4,14 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nico | Generative models and medical imaging</title>
-<meta name="description" content="Nico, ML researcher in Heidelberg. Flow matching, diffusion models, longitudinal 4D medical imaging, edge inference.">
+<meta name="description" content="Nico, ML researcher in Heidelberg. Flow matching, diffusion models, longitudinal 4D medical imaging, edge inference. Loves the occasional puzzle or sodoku. ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
     <link rel="stylesheet" href="style.css">
   </head>
 <body>
@@ -24,7 +21,7 @@
 -->
         <ul>
     <li><a href="#research">Research</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="projects.html">Projects</a></li>
     <li><a href="#cv">CV</a></li>
     <li><a href="reading.html">Reading</a></li>
   </ul>
@@ -38,7 +35,7 @@
     </div>
     <div>
       <p class="lede">I build AI models, and other stuff.</p>
-      <p class="sub">Flow matching, diffusion, and 4D image series. Lately also making vision models run fast on small hardware. Computer Science PhD from DKFZ Heidelberg, physics and math before that.</p>
+      <p class="sub">Flow matching, diffusion, and 4D image series and foundation models. Lately also making vision models run fast on small hardware. Computer Science PhD from DKFZ Heidelberg, physics and math before that.</p>
       <ul class="links">
         <!-- fill in real URLs -->
         <li><a href="https://github.com/NicoDisch">GitHub</a></li>
@@ -55,13 +52,13 @@
     <figure>
       <h3>CRONOS</h3>
       <canvas id="cr" aria-label="A timeline of scans at irregular times. Each scan flows along straight paths into a forecast at a new time point, all landing on the same prediction."></canvas>
-      <figcaption><span>Every earlier scan flows to τ*, each across its own time gap.</span><span class="t" id="cr-t">s = 0.00</span></figcaption>
+      <figcaption><span>Every earlier scan flows to t*, each across its own time gap.</span><span class="t" id="cr-t">s = 0.00</span></figcaption>
     </figure>
   </div>
 </header>
 
 <section id="research">
-  <h2>Research</h2>
+  <h2>Selected Research</h2>
   <div class="content">
     <article class="entry">
       <!-- put the exact paper title here -->
@@ -69,17 +66,17 @@
       <p class="meta">ICLR 2026, first author</p>
       <p>Forecasts how a patient’s scans evolve at arbitrary future time points, learned from irregularly sampled imaging histories.</p>
       <div class="actions">
-        <a href="#">Paper</a>
+        <a href="https://arxiv.org/abs/2512.16577v1">Paper</a>
         <a href="https://github.com/MIC-DKFZ/Longitudinal4DMed">Code</a>
       </div>
     </article>
 
-    <h4>Workshop papers (WIP)</h4>
+    <h4>Workshop papers</h4>
     <ul class="minor">
       <!-- replace titles and links -->
-      <li><a href="#">Workshop paper title</a><span class="meta">NeurIPS workshop</span></li>
-      <li><a href="#">Workshop paper title</a><span class="meta">MICCAI workshop</span></li>
-      <li><a href="#">Workshop paper title</a><span class="meta">CVPR workshop</span></li>
+      <li><a >A Holistic Vision: Modeling Patient Trajectories in Longitudinal Medical Imaging</a><span class="meta">The Symbiosis of Deep Learning and Differential Equations@NeurIPS workshop</span></li>
+      <li><a >Applying Longitudinal Augmentation and Data Generation (LAUGEN) in Medical Imaging.</a><span class="meta">Synthetic Data for Computer Vision Workshop @ CVPR 2025</span></li>
+      <li><a >Back to the Future: Challenges of Sparse and Irregular Medical Image Time Series.</a><span class="meta">MICCAI Workshop</span></li>
     </ul>
   </div>
 </section>
