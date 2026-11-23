@@ -15,14 +15,69 @@
 <div class="wrap">
  
 <nav>
-        <a class="home" href="index.html"> go back</a>
+  <a class="home" href="index.html">← Back</a>
+  <ul>
+    <li><a href="#math">Math</a></li>
+    <li><a href="#start">Basics</a></li>
+    <li><a href="#core">Core</a></li>
+    <li><a href="#more">Worth knowing</a></li>
+    <li><a href="#time">Time series</a></li>
+  </ul>
 </nav>
  
 <header class="page-head">
   <h1>Reading List</h1>
   <p>Flow matching, diffusion and continuous-time models. Short on purpose: what I’d hand a colleague, not everything that exists.</p>
 </header>
- 
+ <section id="math">
+  <h2>The math and intuition behind flow matching.</h2>
+  <div class="content">
+    <p class="lead">Enough notation to read every paper below. 
+Diffusion is in my opinion an intuitive start: Let us imagine we have clean data $p_1$, and we noise it step by step, ending up at $p_0$. 
+            Diffusion asks to reverse this process step by step. 
+While this intuition is natural, there is a simpler way: 
+            Instead of starting by removing noise, can we prescribe a way between noisy data $p_0$ to $p_1$?
+            This is where Flow Matching starts, and it makes intuitive why Flow Matching contains Diffusion itself.  
+            Convention: $t=0$ is noise, $t=1$ is data. Diffusion papers often flip this.</p>
+
+    <h3>1. A flow is an ODE</h3>
+    <p>Start from a sample of the source $p_0$, usually $\mathcal{N}(0, I) $ (not always!), and follow a velocity field. Where you end up should look like data from $p_1$.</p>
+    $$\frac{d}{dt}\,x_t = v_t(x_t), \qquad x_0 \sim p_0.$$          
+    Initially, this seems contrived, but we can integrate $v_t$, starting from a initial $p_0$. 
+    $$ p_1 = \int_0^1 v_t(x_t) dt. $$ 
+    I.e., starting from $p_0$, at which distribution do we end up when doing infinisemially many steps? 
+          This $v$ is called the velocity field, and later regressed upon, giving the name to Flow Matching.
+    <h3>2. Pushforward</h3>
+    <p>
+    Sometimes we read of a pushforward, and in this sense it is a pushforwrd of a distribution. 
+            That means, by starting at a certain distribution (of noise), at which distribution do we end up?
+            This specific 'pushforward' of the measure is called the flow map. 
+            Solving the aforementioned ODE gives a map $\psi_t$ with $x_t = \psi_t(x_0)$. The distribution at time $t$ is the source pushed through that map. Papers write it like this:</p>
+    $$p_t = (\psi_t)_\# \, p_0$$
+
+    <h3>3. Continuity equation</h3>
+    <p>The same thing from the density side instead of the particle side. Mass is moved, never created or destroyed. If $v_t$ and $p_t$ satisfy this, the ODE generates the path $p_t$.</p>
+    $$\partial_t p_t + \nabla \cdot (p_t\, v_t) = 0.$$
+    <p>
+    Therefore there is a mass-conservation interpretation to a physical flow.
+    We can imagine that this comes from the fact that $p_t$ is a probability distribution, and therefore sums to 1. 
+    Pretty neat as a physical interpretation. 
+          <p>
+    <h3>4. Flow matching</h3>
+    <p>The marginal velocity is intractable, but conditioned on one pair $(x_0, x_1)$ the path is a straight line with a known velocity.
+
+            Regressing on that conditional target has the same minimizer as regressing on the marginal one.
+
+    While it seems not that intuitive what it means, imagine the folowing: try to calculate the velocity from *all* training images, as opposed to a subset of samples. But these conditional samples can cross, leading to curved paths. Many works try to straighten the path for smaller amounts of ODE steps.  
+          </p>
+    $$x_t = (1-t)\,x_0 + t\,x_1, \qquad \mathcal{L}(\theta) = \mathbb{E}_{t,\,x_0,\,x_1}\big\| v_\theta(x_t, t) - (x_1 - x_0) \big\|^2$$
+
+    <h3>5. Where diffusion fits</h3>
+    <p>With a Gaussian source, the optimal velocity and the score are two views of the same object. A diffusion model and a flow matching model learn the same thing in different coordinates.</p>
+    $$\nabla_x \log p_t(x) = \frac{t\, v_t(x) - x}{1-t}.$$
+    <p>How these are actually connected, you can read in the literature down below. But, for a specific interpolation of $p_0$ and $p_1$, we do end up with Diffusion, in the language of Flow Matching. </p>
+  </div>
+</section>
  
 <section id="start">
   <h2>Basics</h2>
@@ -62,27 +117,27 @@
       <li>
         <a href="http://arxiv.org/abs/1503.03585">Deep Unsupervised Learning using Nonequilibrium Thermodynamics</a>
         <span class="who">Sohl-Dickstein et al., 2015</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Start of Diffusion; reverse the process of the physical Diffusion process. </p>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a>
         <span class="who">Ho et al., 2020</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">DDPM: diffusion on images, train via MSE on noise.</p>
       </li>
       <li>
         <a href="http://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations</a>
         <span class="who">Song et al., 2021</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Score matching and DDPM are discretizations of the SDE. Introduces probability flow ODE (deterministic) with the same marginals as the SDE</p>
       </li>
       <li>
         <a href="http://arxiv.org/abs/1806.07366">Neural Ordinary Differential Equations</a>
         <span class="who">Chen et al., 2018</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Sort of continuous depth networks. Used for continuous time stuff. Normalizing flows. Ties in with flow matching later. </p>
       </li>
       <li>
         <a href="http://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a>
         <span class="who">Lipman et al., 2023</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Training on continuous flows without simulation. Conditional loss has the same gradients as the marginal one. Diffusion is a special case, straight paths are simpler. </p>
       </li>
       <!-- to read, uncomment when done
       <li>
@@ -101,27 +156,29 @@
       <li>
         <a href="http://arxiv.org/abs/2302.00482">Improving and generalizing flow-based generative models with minibatch optimal transport</a>
         <span class="who">Tong et al., 2024</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Proposes minibatch optimal transport, since standard flow matching introduces overlapping curves. Calculates the optimal pairing in a mini batch.  </p>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2106.01357">Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling</a>
         <span class="who">De Bortoli et al., 2021</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">A Schrödinger process is the most likely process between any two distributions. </p>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a>
         <span class="who">Ho, Salimans, 2022</span>
-        <p class="note"><!-- your note --></p>
+<p class="note">
+  You can use a classifier to improve the quality of the generation, i.e. $p(c|x)$, but with some math, you do not actually need to train a separate classifier. Instead, you drop the conditioning randomly during training, and during inference you combine prediction with and without context. 
+ </p>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a>
         <span class="who">Rombach et al., 2022</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Run diffusion in latent space of an AE. Note: not all current works do latent diffusion anymore. </p>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2212.09748">Scalable Diffusion Models with Transformers</a>
         <span class="who">Peebles, Xie, 2023</span>
-        <p class="note"><!-- your note --></p>
+        <p class="note">Replacing UNet with Transformers. </p>
       </li>
     </ul>
   </div>
@@ -229,7 +286,7 @@
 <section id="time">
   <h2>Time series</h2>
   <div class="content">
-    <p class="intro">Continuous-time models for sequences, and where flow matching meets them.</p>
+    <p class="intro">Continuous-time models for sequences; relevant for the irregular forecasting literature.</p>
     <ul class="reading">
       <li>
         <a href="http://arxiv.org/abs/1904.01681">Augmented Neural ODEs</a>
@@ -258,7 +315,7 @@
   </div>
 </section>
  
-<footer>Currently just the papers, a summary will follow. </footer>
+<footer>Currently just the papers, a summary will follow :)  </footer>
 </div>
 </body>
 </html>
